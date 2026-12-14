@@ -1,6 +1,6 @@
 // Player symbols: change these two lines to change the game symbols.
-const PLAYER_ONE_SYMBOL = "X";
-const PLAYER_TWO_SYMBOL = "O";
+const PLAYER_ONE_SYMBOL = "1";
+const PLAYER_TWO_SYMBOL = "0";
 
 const WIN_LINES = [
   [0, 1, 2], [3, 4, 5], [6, 7, 8],
