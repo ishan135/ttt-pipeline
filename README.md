@@ -17,8 +17,8 @@ The installed version is shown in the window footer (read from `package.json`).
 Edit the two constants at the top of `renderer.js`:
 
 ```js
-const PLAYER_ONE_SYMBOL = "X";
-const PLAYER_TWO_SYMBOL = "O";
+const PLAYER_ONE_SYMBOL = "1";
+const PLAYER_TWO_SYMBOL = "0";
 ```
 
 ## Trigger a build
