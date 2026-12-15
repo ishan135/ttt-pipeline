@@ -5,7 +5,8 @@ const { setupAutoUpdater } = require("./updater");
 function createWindow() {
   const win = new BrowserWindow({
     width: 420,
-    height: 560,
+    useContentSize: true,
+    height: 600,
     resizable: false,
     title: "TicTacToe",
     webPreferences: {
