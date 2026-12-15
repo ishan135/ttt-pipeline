@@ -13,7 +13,13 @@
       <div id="board" class="board" data-testid="game-board"></div>
       <button id="new-game" class="new-game" data-testid="new-game-button">New Game</button>
     </main>
-    <footer class="footer" data-testid="app-version">Version <span id="version">…</span></footer>
+    <footer class="footer">
+      <div data-testid="app-version">Version <span id="version">…</span></div>
+      <div class="update-row">
+        <span id="update-status" class="update-status" data-testid="update-status"></span>
+        <button id="install-update" class="install-update" data-testid="install-update-button" hidden></button>
+      </div>
+    </footer>
     <script src="renderer.js"></script>
   </body>
 </html>

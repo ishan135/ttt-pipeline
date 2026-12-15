@@ -7,4 +7,4 @@ Simple 2-player Tic-Tac-Toe Electron app (plain HTML/CSS/JS), electron-builder (
 - /app/README.md
 - Verified: game logic in browser; real Electron run on Linux (Xvfb) shows "Version 1.0.0"; electron-builder linux dir pack succeeded. NOT verified: Windows/mac installers (need GitHub Actions run).
 ## Next
-- Change symbols to 1/0 and release v1.0.1 (edit renderer.js constants, bump version, tag)
+- v1.0.1 symbols 1/0 done; v1.0.2 auto-update (electron-updater, updater.js, footer status + restart button, workflow uploads latest*.yml/blockmap/zip) done Dec 2026. Mac auto-update needs signing.
