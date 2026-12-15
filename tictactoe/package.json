@@ -1,7 +1,7 @@
 {
   "name": "tictactoe",
   "productName": "TicTacToe",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "A simple Tic-Tac-Toe desktop game built with Electron",
   "main": "main.js",
   "author": "TicTacToe",
