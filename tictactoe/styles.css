@@ -82,3 +82,28 @@ body { display: flex; flex-direction: column; }
   color: var(--muted);
   border-top: 1px solid var(--line);
 }
+
+.update-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 1.6em;
+  margin-top: 2px;
+}
+
+.update-status:empty { display: none; }
+
+.install-update {
+  border: none;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.install-update:hover { opacity: 0.85; }
+.install-update[hidden] { display: none; }

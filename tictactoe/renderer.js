@@ -86,3 +86,28 @@ if (window.appInfo) {
 } else {
   versionEl.textContent = "browser preview";
 }
+
+const updateStatusEl = document.getElementById("update-status");
+const installBtn = document.getElementById("install-update");
+
+const UPDATE_MESSAGES = {
+  checking: () => "Checking for updates…",
+  "update-available": (d) => `Update v${d.version} available`,
+  downloading: (d) => `Downloading update… ${d.percent}%`,
+  downloaded: () => "",
+  "up-to-date": () => "Up to date",
+  error: () => "Update check failed",
+};
+
+function showUpdateStatus(data) {
+  const message = UPDATE_MESSAGES[data.status];
+  updateStatusEl.textContent = message ? message(data) : "";
+  updateStatusEl.title = data.status === "error" ? data.message || "" : "";
+  installBtn.hidden = data.status !== "downloaded";
+  if (data.status === "downloaded") installBtn.textContent = `Restart to update to v${data.version}`;
+}
+
+if (window.appInfo && window.appInfo.onUpdateStatus) {
+  window.appInfo.onUpdateStatus(showUpdateStatus);
+  installBtn.addEventListener("click", () => window.appInfo.installUpdate());
+}

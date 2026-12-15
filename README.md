@@ -42,6 +42,21 @@ Builds are **unsigned**:
 - Windows SmartScreen may warn → *More info* → *Run anyway*.
 - macOS may say the app is damaged/unverified → right-click the app → *Open*, or run `xattr -cr /Applications/TicTacToe.app`.
 
+## Auto-update
+
+The installed app uses `electron-updater` with GitHub Releases (`ishan135/ttt-pipeline`):
+
+- On startup, and then every 4 hours, it checks the latest GitHub Release using `latest.yml` (Windows) / `latest-mac.yml` (macOS).
+- If a newer version exists, it downloads in the background. The footer shows the status, then a **Restart to update to vX.Y.Z** button. If you don't click it, the update installs when you quit.
+- Update errors (no network, etc.) only show "Update check failed" in the footer. They never stop the game. The updater is off when you run with `npm start`.
+
+**Ship an update:** bump `"version"` in `tictactoe/package.json`, commit, push, then `git tag vX.Y.Z && git push origin vX.Y.Z`. The workflow attaches the installers, `latest.yml`, `latest-mac.yml`, `*.blockmap` and the mac `.zip` to the Release, and installed apps pick it up automatically.
+
+**Platform limits:**
+- **Windows:** auto-update works with unsigned builds. SmartScreen may still warn.
+- **macOS:** auto-update will **not** install an update unless the app is code signed and notarized. Until signing is added, Mac users must download the new `.dmg` and reinstall manually. The footer will show "Update check failed" on Mac.
+- **Private repo:** if the GitHub repo is private, installed apps can't read its Releases without a token, so update checks fail. Auto-update needs the Releases to be publicly readable (for example a public repo or a separate public releases repo).
+
 ## Release a new version
 
 1. Bump `"version"` in `tictactoe/package.json` (e.g. `1.0.1`) and run `npm install` so `package-lock.json` matches.

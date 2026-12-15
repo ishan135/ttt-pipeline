@@ -1,7 +1,7 @@
 {
   "name": "tictactoe",
   "productName": "TicTacToe",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A simple Tic-Tac-Toe desktop game built with Electron",
   "main": "main.js",
   "author": "TicTacToe",
@@ -16,12 +16,20 @@
     "appId": "com.example.tictactoe",
     "productName": "TicTacToe",
     "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "ishan135",
+        "repo": "ttt-pipeline"
+      }
+    ],
     "directories": {
       "output": "dist"
     },
     "files": [
       "main.js",
       "preload.js",
+      "updater.js",
       "index.html",
       "renderer.js",
       "styles.css",
@@ -48,6 +56,12 @@
           "arch": [
             "universal"
           ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
         }
       ],
       "category": "public.app-category.games",
@@ -58,5 +72,8 @@
   "devDependencies": {
     "electron": "^33.4.11",
     "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }

@@ -1,5 +1,6 @@
 const { app, BrowserWindow, ipcMain } = require("electron");
 const path = require("path");
+const { setupAutoUpdater } = require("./updater");
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -16,6 +17,7 @@ function createWindow() {
   });
   win.setMenuBarVisibility(false);
   win.loadFile("index.html");
+  win.webContents.once("did-finish-load", () => setupAutoUpdater(win));
 }
 
 // app.getVersion() returns the "version" field from package.json
