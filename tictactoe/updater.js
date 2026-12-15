@@ -2,12 +2,23 @@ const { app, ipcMain } = require("electron");
 
 const CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000;
 
+let initialized = false;
+let currentWin = null;
+
+function send(status, data = {}) {
+  try {
+    if (currentWin && !currentWin.isDestroyed()) {
+      currentWin.webContents.send("update-status", { status, ...data });
+    }
+  } catch (_) {}
+}
+
+// Safe to call more than once (e.g. window reload or re-created window):
+// handlers and timers are registered a single time, only the target window changes.
 function setupAutoUpdater(win) {
-  const send = (status, data = {}) => {
-    try {
-      if (!win.isDestroyed()) win.webContents.send("update-status", { status, ...data });
-    } catch (_) {}
-  };
+  currentWin = win;
+  if (initialized) return;
+  initialized = true;
 
   ipcMain.handle("install-update", () => {
     try {
